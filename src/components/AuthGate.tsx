@@ -69,7 +69,7 @@ export function AuthGate({ devAuthBypass, onAuthenticated }: AuthGateProps) {
           <BookOpen size={24} strokeWidth={1.9} />
         </div>
 
-        <h1 className="cr-auth-min-title">ContextRead</h1>
+        <h1 className="cr-auth-min-title">2read</h1>
         <p className="cr-auth-min-sub">Read. Tap. Remember.</p>
 
         <div className="cr-auth-min-icons" aria-label="Features">

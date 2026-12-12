@@ -12,10 +12,10 @@ const mockEnv = {
 
 describe('Google Drive path normalization & token encryption', () => {
   it('normalizes user folder paths safely', () => {
-    expect(normalizeDriveFolderPath('ContextRead/Books')).toBe('ContextRead/Books');
+    expect(normalizeDriveFolderPath('2read/Books')).toBe('2read/Books');
     expect(normalizeDriveFolderPath(' /My Books//Finance/ ')).toBe('My Books/Finance');
     expect(normalizeDriveFolderPath('..\\..\\Reading\\Books')).toBe('Reading/Books');
-    expect(normalizeDriveFolderPath('   /   ')).toBe('ContextRead/Books');
+    expect(normalizeDriveFolderPath('   /   ')).toBe('2read/Books');
   });
 
   it('encrypts and decrypts OAuth tokens using AES-GCM roundtrip', async () => {

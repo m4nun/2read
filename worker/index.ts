@@ -46,7 +46,7 @@ app.use(
   })
 );
 
-app.get('/api/health', (c) => c.json({ ok: true, service: 'contextread' }));
+app.get('/api/health', (c) => c.json({ ok: true, service: '2read' }));
 
 // Public auth routes (the handlers themselves decide when a session is needed).
 app.route('/api/auth', authRoutes);
@@ -87,7 +87,7 @@ app.notFound((c) => {
 });
 
 app.onError((error, c) => {
-  console.error('[contextread] unhandled error:', error);
+  console.error('[2read] unhandled error:', error);
   if (c.req.path.startsWith('/api/')) {
     return c.json(
       {

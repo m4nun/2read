@@ -67,5 +67,5 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: contextread-android-debug
+          name: 2read-android-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk

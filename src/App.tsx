@@ -217,10 +217,10 @@ export const App: React.FC = () => {
           type="button"
           className="cr-nav-brand cr-icon-btn"
           onClick={() => setTab('library')}
-          title="ContextRead"
-          aria-label="ContextRead Library"
+          title="2read"
+          aria-label="2read Library"
         >
-          <img src="/icon.svg" alt="ContextRead" width={24} height={24} />
+          <img src="/icon.svg" alt="2read" width={24} height={24} />
         </button>
 
         <div className="cr-nav-links">

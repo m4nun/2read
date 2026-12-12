@@ -23,7 +23,7 @@ const LANGUAGE_NAMES: Record<string, string> = {
 };
 
 const SYSTEM_PROMPT =
-  'You are ContextRead, a precise bilingual reading assistant for English non-fiction and finance readers. ' +
+  'You are 2read, a precise bilingual reading assistant for English non-fiction and finance readers. ' +
   'You always answer with a single valid JSON object only — no markdown fences, no commentary, no extra keys.';
 
 export interface LookupParams {

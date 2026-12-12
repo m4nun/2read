@@ -1,4 +1,4 @@
-# ContextRead v1.0
+# 2read v1.0
 
 An ultra-fast, low-memory, zero-friction reading & contextual vocabulary acquisition workspace for **Web (iPad & Desktop Monitor)** and **Android (Capacitor)** — powered by **Readest's `foliate-js` core**, **Cloudflare Workers + D1 + KV**, **each user's own Google Drive** (zero R2 bucket needed!), and **OpenCode-Go AI**.
 
@@ -11,7 +11,7 @@ An ultra-fast, low-memory, zero-friction reading & contextual vocabulary acquisi
   - **Cloudflare Workers (Hono)** + Static Assets (single deployment, zero Node/Next.js overhead).
   - **Cloudflare D1 (SQLite)**: Multi-account Google users, encrypted Drive OAuth tokens, reading progress (CFI), vocabulary lexemes, FSRS-5 state, capture contexts, WPM sessions, and chapter warm-up cache.
   - **Cloudflare KV**: 30-day SHA-256 cache for OpenCode-Go AI lookups (<50ms repeat lookups, minimal token cost).
-  - **User's Google Drive**: Each user's books live in their own configurable Google Drive folder (default `My Drive/ContextRead/Books`). Supports both in-app uploads and **Sync Drive** for files you drop directly into that folder.
+  - **User's Google Drive**: Each user's books live in their own configurable Google Drive folder (default `My Drive/2read/Books`). Supports both in-app uploads and **Sync Drive** for files you drop directly into that folder.
 - **Low Memory, CPU & GPU Footprint**:
   - Local **IndexedDB** binary book cache (instant <50ms reopen offline, zero re-download from Drive).
   - **Zero `backdrop-filter: blur()`** and **zero infinite CSS animations** on reading surfaces.

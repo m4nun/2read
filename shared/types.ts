@@ -29,7 +29,7 @@ export interface UserSettings {
 export const DEFAULT_USER_SETTINGS: UserSettings = {
   nativeLang: 'th',
   aiModel: 'deepseek-v4.1-flash',
-  driveFolderPath: 'ContextRead/Books',
+  driveFolderPath: '2read/Books',
   readingMode: 'deep',
   theme: 'paper',
   fontFamily: 'sans',

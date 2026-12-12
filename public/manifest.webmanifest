@@ -1,6 +1,6 @@
 {
-  "name": "ContextRead",
-  "short_name": "ContextRead",
+  "name": "2read",
+  "short_name": "2read",
   "description": "Zero-friction reading & contextual vocabulary acquisition workspace.",
   "start_url": "/",
   "display": "standalone",

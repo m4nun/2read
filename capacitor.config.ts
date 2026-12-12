@@ -1,8 +1,8 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
-  appId: 'app.contextread.reader',
-  appName: 'ContextRead',
+  appId: 'app.tworead.reader',
+  appName: '2read',
   webDir: 'dist',
   server: {
     androidScheme: 'https',

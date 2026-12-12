@@ -69,7 +69,7 @@ export function normalizeDriveFolderPath(raw: string): string {
     .split('/')
     .map((s) => s.trim())
     .filter((s) => s.length > 0 && s !== '.' && s !== '..');
-  if (segments.length === 0) return 'ContextRead/Books';
+  if (segments.length === 0) return '2read/Books';
   return segments.slice(0, 6).join('/');
 }
 

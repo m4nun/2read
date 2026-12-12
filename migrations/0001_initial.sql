@@ -28,7 +28,7 @@ CREATE TABLE IF NOT EXISTS user_settings (
   user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   native_lang TEXT NOT NULL DEFAULT 'th',
   ai_model TEXT NOT NULL DEFAULT 'deepseek-v4.1-flash',
-  drive_folder_path TEXT NOT NULL DEFAULT 'ContextRead/Books',
+  drive_folder_path TEXT NOT NULL DEFAULT '2read/Books',
   reading_mode TEXT NOT NULL DEFAULT 'deep',
   theme TEXT NOT NULL DEFAULT 'paper',
   font_family TEXT NOT NULL DEFAULT 'sans',
