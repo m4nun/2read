@@ -1,4 +1,4 @@
--- ContextRead v1.0 D1 SQLite Schema
+-- ContextRead v1.0 D1 SQLite Schema (Google Drive Book Storage + Cloudflare D1/KV)
 
 CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,
@@ -6,6 +6,11 @@ CREATE TABLE IF NOT EXISTS users (
   email TEXT NOT NULL UNIQUE,
   name TEXT NOT NULL,
   avatar_url TEXT,
+  google_access_token TEXT,
+  google_refresh_token TEXT,
+  google_token_expires_at INTEGER,
+  drive_books_folder_id TEXT,
+  drive_covers_folder_id TEXT,
   created_at INTEGER NOT NULL,
   updated_at INTEGER NOT NULL
 );
@@ -23,6 +28,7 @@ CREATE TABLE IF NOT EXISTS user_settings (
   user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
   native_lang TEXT NOT NULL DEFAULT 'th',
   ai_model TEXT NOT NULL DEFAULT 'deepseek-v4.1-flash',
+  drive_folder_path TEXT NOT NULL DEFAULT 'ContextRead/Books',
   reading_mode TEXT NOT NULL DEFAULT 'deep',
   theme TEXT NOT NULL DEFAULT 'paper',
   font_family TEXT NOT NULL DEFAULT 'serif',
@@ -40,8 +46,9 @@ CREATE TABLE IF NOT EXISTS books (
   title TEXT NOT NULL,
   author TEXT NOT NULL DEFAULT 'Unknown',
   format TEXT NOT NULL, -- 'epub' | 'pdf' | 'article' | 'text' | 'mobi' | 'fb2' | 'cbz'
-  r2_key TEXT NOT NULL,
-  cover_r2_key TEXT,
+  drive_file_id TEXT NOT NULL,
+  cover_drive_file_id TEXT,
+  drive_file_name TEXT,
   file_size INTEGER NOT NULL DEFAULT 0,
   word_count INTEGER NOT NULL DEFAULT 0,
   source_url TEXT,
@@ -51,9 +58,19 @@ CREATE TABLE IF NOT EXISTS books (
   chapter_title TEXT,
   last_opened_at INTEGER,
   created_at INTEGER NOT NULL,
-  updated_at INTEGER NOT NULL
+  updated_at INTEGER NOT NULL,
+  UNIQUE(user_id, drive_file_id)
 );
 CREATE INDEX IF NOT EXISTS idx_books_user_opened ON books(user_id, last_opened_at DESC, created_at DESC);
+
+-- Local dev fallback storage ONLY used when DEV_AUTH_BYPASS=true without Google OAuth
+CREATE TABLE IF NOT EXISTS local_dev_blobs (
+  id TEXT PRIMARY KEY,
+  user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+  content_type TEXT NOT NULL,
+  data BLOB NOT NULL,
+  created_at INTEGER NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS lexemes (
   id TEXT PRIMARY KEY,

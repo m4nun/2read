@@ -9,11 +9,13 @@ export interface User {
   email: string;
   name: string;
   avatarUrl: string | null;
+  driveConnected?: boolean;
 }
 
 export interface UserSettings {
   nativeLang: string;
   aiModel: string;
+  driveFolderPath: string;
   readingMode: ReadingMode;
   theme: ReaderTheme;
   fontFamily: FontFamily;
@@ -27,6 +29,7 @@ export interface UserSettings {
 export const DEFAULT_USER_SETTINGS: UserSettings = {
   nativeLang: 'th',
   aiModel: 'deepseek-v4.1-flash',
+  driveFolderPath: 'ContextRead/Books',
   readingMode: 'deep',
   theme: 'paper',
   fontFamily: 'serif',
@@ -36,6 +39,13 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   dailyReviewCap: 15,
   twoPageSpread: true,
 };
+
+export interface DriveSyncResult {
+  added: number;
+  removed: number;
+  totalInFolder: number;
+  folderPath: string;
+}
 
 export interface BookItem {
   id: string;

@@ -11,7 +11,7 @@
     "build": "pnpm setup:pdfjs && vite build",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "db:migrate:local": "wrangler d1 migrations apply contextread-db --local",
+    "db:migrate:local": "wrangler d1 migrations apply contextread-db --local --yes",
     "db:migrate:remote": "wrangler d1 migrations apply contextread-db --remote",
     "cf:deploy": "pnpm build && wrangler deploy",
     "android:init": "pnpm build && npx cap add android",

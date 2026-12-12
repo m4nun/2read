@@ -23,10 +23,6 @@ database_name = "contextread-db"
 database_id = "00000000-0000-0000-0000-000000000000"
 migrations_dir = "migrations"
 
-[[r2_buckets]]
-binding = "BOOKS_BUCKET"
-bucket_name = "contextread-books"
-
 [[kv_namespaces]]
 binding = "AI_CACHE"
 id = "00000000000000000000000000000000"
