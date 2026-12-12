@@ -1,0 +1,6 @@
+# Copy to .dev.vars for local wrangler dev (never commit .dev.vars!)
+GOOGLE_CLIENT_ID=your-google-oauth-client-id.apps.googleusercontent.com
+GOOGLE_CLIENT_SECRET=your-google-oauth-client-secret
+SESSION_SECRET=replace-with-a-random-32-byte-hex-secret
+OPENCODE_GO_API_KEY=your-opencode-go-api-key
+DEV_AUTH_BYPASS=true

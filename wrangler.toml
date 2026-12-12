@@ -1,0 +1,41 @@
+name = "contextread"
+main = "worker/index.ts"
+compatibility_date = "2026-04-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[placement]
+mode = "smart"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+
+# Uncomment and replace with your custom domain when ready:
+# [[routes]]
+# pattern = "read.yourdomain.com"
+# custom_domain = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "contextread-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "BOOKS_BUCKET"
+bucket_name = "contextread-books"
+
+[[kv_namespaces]]
+binding = "AI_CACHE"
+id = "00000000000000000000000000000000"
+
+[vars]
+OPENCODE_GO_BASE_URL = "https://opencode.ai/zen/go/v1"
+OPENCODE_GO_MODEL = "deepseek-v4.1-flash"
+OPENCODE_GO_FALLBACK_MODEL = "muse-ember-1.1-free"
+APP_ORIGIN = "http://localhost:5173"
+ANDROID_DEEP_LINK_SCHEME = "contextread://auth/callback"
+# Set DEV_AUTH_BYPASS = "false" in production!
+DEV_AUTH_BYPASS = "true"

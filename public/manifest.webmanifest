@@ -1,0 +1,18 @@
+{
+  "name": "ContextRead",
+  "short_name": "ContextRead",
+  "description": "Zero-friction reading & contextual vocabulary acquisition workspace.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#1c4e4a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
