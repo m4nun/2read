@@ -9,31 +9,42 @@
 
 :root,
 [data-theme='paper'] {
-  --cr-bg: #faf8f5;
-  --cr-surface: #ffffff;
-  --cr-surface-2: #f3efe8;
+  --cr-bg: #f6f3ee;
+  --cr-bg-ambient: radial-gradient(circle at 12% 10%, rgba(28, 78, 74, 0.08), transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(194, 106, 43, 0.07), transparent 40%),
+    radial-gradient(circle at 50% 95%, rgba(28, 78, 74, 0.05), transparent 45%);
+  --cr-surface: rgba(255, 255, 255, 0.68);
+  --cr-surface-solid: #ffffff;
+  --cr-surface-2: rgba(235, 229, 219, 0.62);
+  --cr-glass-highlight: rgba(255, 255, 255, 0.72);
+  --cr-glass-blur: blur(10px) saturate(135%);
   --cr-ink: #1b1a18;
-  --cr-muted: #6f6a61;
-  --cr-border: rgba(27, 26, 24, 0.11);
-  --cr-border-strong: rgba(27, 26, 24, 0.2);
+  --cr-muted: #676259;
+  --cr-border: rgba(27, 26, 24, 0.09);
+  --cr-border-strong: rgba(27, 26, 24, 0.16);
   --cr-accent: #1c4e4a;
   --cr-accent-hover: #153c39;
   --cr-accent-ink: #faf8f5;
-  --cr-accent-soft: rgba(28, 78, 74, 0.1);
+  --cr-accent-soft: rgba(28, 78, 74, 0.11);
   --cr-warn: #c26a2b;
-  --cr-warn-soft: rgba(194, 106, 43, 0.13);
+  --cr-warn-soft: rgba(194, 106, 43, 0.14);
   --cr-danger: #b43c2f;
-  --cr-shadow: 0 6px 24px rgba(27, 26, 24, 0.08);
+  --cr-shadow: 0 8px 28px rgba(27, 26, 24, 0.07), inset 0 1px 0 var(--cr-glass-highlight);
 }
 
 [data-theme='sepia'] {
-  --cr-bg: #f3ead8;
-  --cr-surface: #fbf5e9;
-  --cr-surface-2: #eadcc4;
+  --cr-bg: #f0e6d2;
+  --cr-bg-ambient: radial-gradient(circle at 14% 12%, rgba(122, 75, 30, 0.09), transparent 42%),
+    radial-gradient(circle at 86% 20%, rgba(168, 95, 31, 0.07), transparent 42%);
+  --cr-surface: rgba(251, 245, 233, 0.66);
+  --cr-surface-solid: #fbf5e9;
+  --cr-surface-2: rgba(232, 218, 194, 0.6);
+  --cr-glass-highlight: rgba(255, 251, 242, 0.65);
+  --cr-glass-blur: blur(10px) saturate(130%);
   --cr-ink: #2c2419;
   --cr-muted: #6f5f49;
-  --cr-border: rgba(44, 36, 25, 0.13);
-  --cr-border-strong: rgba(44, 36, 25, 0.24);
+  --cr-border: rgba(44, 36, 25, 0.11);
+  --cr-border-strong: rgba(44, 36, 25, 0.2);
   --cr-accent: #7a4b1e;
   --cr-accent-hover: #623b16;
   --cr-accent-ink: #fbf5e9;
@@ -41,25 +52,30 @@
   --cr-warn: #a85f1f;
   --cr-warn-soft: rgba(168, 95, 31, 0.14);
   --cr-danger: #a53328;
-  --cr-shadow: 0 6px 24px rgba(44, 36, 25, 0.1);
+  --cr-shadow: 0 8px 28px rgba(44, 36, 25, 0.09), inset 0 1px 0 var(--cr-glass-highlight);
 }
 
 [data-theme='dark'] {
-  --cr-bg: #141413;
-  --cr-surface: #1d1d1b;
-  --cr-surface-2: #262522;
+  --cr-bg: #121312;
+  --cr-bg-ambient: radial-gradient(circle at 14% 10%, rgba(79, 179, 168, 0.12), transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(217, 154, 78, 0.08), transparent 40%);
+  --cr-surface: rgba(30, 31, 29, 0.66);
+  --cr-surface-solid: #1d1d1b;
+  --cr-surface-2: rgba(44, 44, 40, 0.62);
+  --cr-glass-highlight: rgba(255, 255, 255, 0.08);
+  --cr-glass-blur: blur(10px) saturate(140%);
   --cr-ink: #e6e2da;
   --cr-muted: #9b958b;
-  --cr-border: rgba(230, 226, 218, 0.12);
-  --cr-border-strong: rgba(230, 226, 218, 0.24);
+  --cr-border: rgba(230, 226, 218, 0.11);
+  --cr-border-strong: rgba(230, 226, 218, 0.2);
   --cr-accent: #4fb3a8;
   --cr-accent-hover: #65c4b9;
   --cr-accent-ink: #0f1716;
-  --cr-accent-soft: rgba(79, 179, 168, 0.15);
+  --cr-accent-soft: rgba(79, 179, 168, 0.16);
   --cr-warn: #d99a4e;
   --cr-warn-soft: rgba(217, 154, 78, 0.16);
   --cr-danger: #e26d61;
-  --cr-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+  --cr-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--cr-glass-highlight);
 }
 
 *,
@@ -74,9 +90,11 @@ body,
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background: var(--cr-bg);
+  background-color: var(--cr-bg);
+  background-image: var(--cr-bg-ambient);
+  background-attachment: fixed;
   color: var(--cr-ink);
-  font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeSpeed;
 }
@@ -290,7 +308,7 @@ button {
   display: grid;
   place-items: center;
   padding: max(20px, env(safe-area-inset-top)) 20px max(20px, env(safe-area-inset-bottom));
-  background: var(--cr-bg);
+  background: transparent;
 }
 
 .cr-auth-min-card {
@@ -302,8 +320,10 @@ button {
   text-align: center;
   gap: 14px;
   padding: 36px 28px;
-  border-radius: 20px;
+  border-radius: 22px;
   background: var(--cr-surface);
+  -webkit-backdrop-filter: var(--cr-glass-blur);
+  backdrop-filter: var(--cr-glass-blur);
   border: 1px solid var(--cr-border);
   box-shadow: var(--cr-shadow);
 }
@@ -391,8 +411,11 @@ button {
   height: 56px;
   padding: 0 20px;
   padding-top: env(safe-area-inset-top);
-  background: var(--cr-bg);
+  background: var(--cr-surface);
+  -webkit-backdrop-filter: var(--cr-glass-blur);
+  backdrop-filter: var(--cr-glass-blur);
   border-bottom: 1px solid var(--cr-border);
+  box-shadow: inset 0 -1px 0 var(--cr-glass-highlight);
 }
 
 .cr-nav-brand {
@@ -1489,5 +1512,67 @@ button {
 
   .cr-tts-snippet {
     display: none;
+  }
+}
+
+
+/* ---------- Tasteful Glassmorphism Layer (low-GPU 10px compositor blur) ---------- */
+
+.cr-card,
+.cr-book-card,
+.cr-import-tile,
+.cr-drive-pill,
+.cr-icon-pill,
+.cr-modal,
+.cr-popover,
+.cr-drawer,
+.cr-simplify-sheet,
+.cr-tts-bar,
+.cr-reader-topbar,
+.cr-reader-bottombar {
+  -webkit-backdrop-filter: var(--cr-glass-blur);
+  backdrop-filter: var(--cr-glass-blur);
+  box-shadow: inset 0 1px 0 var(--cr-glass-highlight);
+}
+
+.cr-modal,
+.cr-popover,
+.cr-simplify-sheet {
+  box-shadow: var(--cr-shadow);
+}
+
+.cr-reader-topbar,
+.cr-reader-bottombar {
+  background: var(--cr-surface);
+}
+
+/* Keep book canvas opaque and blur-free for 60-120fps low-GPU reading */
+.cr-reader-shell,
+.cr-reader-stage,
+.cr-foliate-host {
+  background: var(--cr-bg);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .cr-nav,
+  .cr-auth-min-card,
+  .cr-card,
+  .cr-book-card,
+  .cr-import-tile,
+  .cr-drive-pill,
+  .cr-icon-pill,
+  .cr-modal,
+  .cr-popover,
+  .cr-drawer,
+  .cr-simplify-sheet,
+  .cr-tts-bar,
+  .cr-reader-topbar,
+  .cr-reader-bottombar {
+    background: var(--cr-surface-solid);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
