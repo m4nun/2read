@@ -561,7 +561,7 @@ const TELEMETRY_STYLES = `
 }
 .cr-tele-title {
   margin: 7px 0 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   font-size: clamp(26px, 3.8vw, 35px);
   line-height: 1.1;
   letter-spacing: -0.024em;
@@ -637,7 +637,7 @@ const TELEMETRY_STYLES = `
   align-items: baseline;
   gap: 5px;
   margin: 6px 0 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   font-size: 30px;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -756,7 +756,7 @@ const TELEMETRY_STYLES = `
 .cr-tele-empty-icon.is-error { background: #fbebe7; color: var(--danger); }
 .cr-tele-empty h2 {
   margin: 9px 0 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   font-size: 22px;
   letter-spacing: -0.018em;
   font-weight: 600;

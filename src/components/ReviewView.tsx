@@ -648,7 +648,7 @@ const REVIEW_STYLES = `
 }
 .cr-review-title {
   margin: 7px 0 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   font-size: clamp(25px, 3.6vw, 33px);
   line-height: 1.12;
   letter-spacing: -0.024em;
@@ -794,7 +794,7 @@ const REVIEW_STYLES = `
 .cr-review-front { padding-top: 22px; cursor: pointer; }
 .cr-review-cloze {
   margin: 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   font-size: clamp(21px, 3.4vw, 27px);
   line-height: 1.56;
   letter-spacing: -0.012em;
@@ -876,7 +876,7 @@ const REVIEW_STYLES = `
 .cr-review-term-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .cr-review-term {
   margin: 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   font-size: clamp(27px, 4.4vw, 36px);
   line-height: 1.1;
   letter-spacing: -0.02em;
@@ -1083,7 +1083,7 @@ const REVIEW_STYLES = `
 .cr-review-done-badge { background: var(--accent-soft); color: var(--accent); }
 .cr-review-state h2, .cr-review-done-title {
   margin: 10px 0 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   font-size: clamp(23px, 3.4vw, 29px);
   letter-spacing: -0.02em;
   font-weight: 600;
@@ -1117,7 +1117,7 @@ const REVIEW_STYLES = `
 }
 .cr-review-stats dd {
   margin: 5px 0 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   font-size: 26px;
   line-height: 1;
   color: var(--ink);

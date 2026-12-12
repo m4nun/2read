@@ -32,7 +32,7 @@ export const DEFAULT_USER_SETTINGS: UserSettings = {
   driveFolderPath: 'ContextRead/Books',
   readingMode: 'deep',
   theme: 'paper',
-  fontFamily: 'serif',
+  fontFamily: 'sans',
   fontSize: 19,
   lineHeight: 1.65,
   ttsRate: 1.15,

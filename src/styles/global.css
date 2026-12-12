@@ -613,8 +613,8 @@ button {
 }
 
 .cr-book-cover-title {
-  font-family: Georgia, Cambria, serif;
-  font-size: 0.98rem;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  font-size: 0.96rem;
   font-weight: 700;
   line-height: 1.28;
   display: -webkit-box;

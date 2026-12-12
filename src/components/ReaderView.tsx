@@ -56,11 +56,11 @@ interface TocEntry {
 
 function buildReaderCss(settings: UserSettings): string {
   const family =
-    settings.fontFamily === 'sans'
-      ? 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'
-      : settings.fontFamily === 'mono'
-        ? 'ui-monospace, SFMono-Regular, Menlo, monospace'
-        : '"Iowan Old Style", Georgia, Cambria, "Times New Roman", serif';
+    settings.fontFamily === 'mono'
+      ? 'ui-monospace, SFMono-Regular, Menlo, monospace'
+      : settings.fontFamily === 'serif'
+        ? '"Iowan Old Style", Georgia, Cambria, "Times New Roman", serif'
+        : 'ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif';
 
   const palette =
     settings.theme === 'dark'

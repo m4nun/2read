@@ -552,7 +552,7 @@ const SETTINGS_STYLES = `
 }
 .cr-set-title {
   margin: 5px 0 0;
-  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, ui-serif, serif;
+  font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
   font-size: 25px;
   line-height: 1.1;
   letter-spacing: -0.022em;

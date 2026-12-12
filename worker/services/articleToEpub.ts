@@ -83,7 +83,7 @@ function buildChapterXhtml(title: string, paragraphs: string[]): string {
     <meta charset="utf-8"/>
     <title>${escapeXml(title)}</title>
     <style>
-      body { font-family: Georgia, "Times New Roman", serif; line-height: 1.65; margin: 0 1.2em; }
+      body { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.65; margin: 0 1.2em; }
       h1 { font-size: 1.5em; line-height: 1.25; margin: 1.2em 0 1em; }
       p { margin: 0 0 0.9em; text-align: justify; }
     </style>

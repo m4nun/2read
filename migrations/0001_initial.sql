@@ -31,7 +31,7 @@ CREATE TABLE IF NOT EXISTS user_settings (
   drive_folder_path TEXT NOT NULL DEFAULT 'ContextRead/Books',
   reading_mode TEXT NOT NULL DEFAULT 'deep',
   theme TEXT NOT NULL DEFAULT 'paper',
-  font_family TEXT NOT NULL DEFAULT 'serif',
+  font_family TEXT NOT NULL DEFAULT 'sans',
   font_size INTEGER NOT NULL DEFAULT 19,
   line_height REAL NOT NULL DEFAULT 1.65,
   tts_rate REAL NOT NULL DEFAULT 1.15,
