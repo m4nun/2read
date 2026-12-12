@@ -13,7 +13,7 @@ function copyRecursive(src, dest) {
   if (stat.isDirectory()) {
     fs.mkdirSync(dest, { recursive: true });
     for (const entry of fs.readdirSync(src)) {
-      if (entry.endsWith('.map')) continue; // Keep bundle slim
+      if (entry.endsWith('.map') || entry === 'pdf.mjs' || entry === 'pdf.worker.mjs') continue; // Keep bundle slim
       copyRecursive(path.join(src, entry), path.join(dest, entry));
     }
   } else {

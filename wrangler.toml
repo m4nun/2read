@@ -1,11 +1,22 @@
 name = "contextread"
 main = "worker/index.ts"
-compatibility_date = "2026-04-01"
+compatibility_date = "2026-12-12"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
 
 [placement]
 mode = "smart"
+
+[observability]
+enabled = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 1
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.25
 
 [assets]
 directory = "./dist"
@@ -20,18 +31,18 @@ not_found_handling = "single-page-application"
 [[d1_databases]]
 binding = "DB"
 database_name = "contextread-db"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "57d3a63c-1282-4b41-831c-b3fc198a1fa1"
 migrations_dir = "migrations"
 
 [[kv_namespaces]]
 binding = "AI_CACHE"
-id = "00000000000000000000000000000000"
+id = "17d7eb165f0e4b7ba1eb8697eaea22d6"
 
 [vars]
 OPENCODE_GO_BASE_URL = "https://opencode.ai/zen/go/v1"
 OPENCODE_GO_MODEL = "deepseek-v4.1-flash"
 OPENCODE_GO_FALLBACK_MODEL = "muse-ember-1.1-free"
-APP_ORIGIN = "http://localhost:5173"
+APP_ORIGIN = "https://contextread.mngallery.workers.dev"
 ANDROID_DEEP_LINK_SCHEME = "contextread://auth/callback"
-# Set DEV_AUTH_BYPASS = "false" in production!
+# Keep true only until you set GOOGLE_CLIENT_ID & GOOGLE_CLIENT_SECRET, then set to "false"
 DEV_AUTH_BYPASS = "true"
