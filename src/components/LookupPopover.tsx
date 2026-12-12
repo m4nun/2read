@@ -201,28 +201,28 @@ export const LookupPopover: React.FC<LookupPopoverProps> = ({
             )}
 
           <div className="cr-popover-footer">
-            <span className="cr-auto-saved-note">
-              {markedKnown ? 'Marked as Known' : 'Auto-captured to Learning bank'}
-            </span>
             <div className="cr-popover-footer-btns">
               {sentence.length > 50 && (
                 <button
                   type="button"
-                  className="cr-btn cr-btn-xs cr-btn-ghost"
+                  className="cr-icon-btn cr-icon-btn-sm"
                   onClick={onSimplifySentence}
-                  title="Simplify surrounding sentence into Plain English"
+                  title="Plain English Simplify"
+                  aria-label="Simplify sentence"
                 >
-                  <Wand2 size={13} /> Simplify
+                  <Wand2 size={15} />
                 </button>
               )}
               {result.lexeme?.id && (
                 <button
                   type="button"
-                  className="cr-btn cr-btn-xs cr-btn-ghost"
+                  className={`cr-icon-pill ${markedKnown ? 'active' : ''}`}
                   onClick={handleMarkKnown}
                   disabled={markedKnown}
+                  title={markedKnown ? 'Known' : 'Mark as Known'}
                 >
-                  <Check size={13} /> {markedKnown ? 'Known' : 'Already Know'}
+                  <Check size={13} />
+                  <span>{markedKnown ? 'Known' : 'Know'}</span>
                 </button>
               )}
             </div>

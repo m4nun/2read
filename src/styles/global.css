@@ -2511,3 +2511,228 @@ img {
     padding: 28px 20px 22px;
   }
 }
+
+
+/* ==========================================================================
+   Minimal Icon-First Refinements (zero blur, zero animations, ultra-low GPU)
+   ========================================================================== */
+
+.cr-auth-min {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: var(--cr-bg, #faf8f5);
+  color: var(--cr-ink, #1b1a18);
+}
+
+.cr-auth-min-card {
+  width: 100%;
+  max-width: 340px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 36px 28px;
+  border-radius: 20px;
+  background: var(--cr-surface, #ffffff);
+  border: 1px solid var(--cr-border, rgba(27, 26, 24, 0.1));
+}
+
+.cr-auth-min-logo {
+  width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  background: var(--cr-accent, #1c4e4a);
+  color: #faf8f5;
+}
+
+.cr-auth-min-title {
+  margin: 4px 0 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.cr-auth-min-sub {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--cr-muted, #6f6a61);
+  letter-spacing: 0.01em;
+}
+
+.cr-auth-min-icons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 4px 0 6px;
+}
+
+.cr-auth-min-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--cr-muted, #6f6a61);
+  background: var(--cr-bg, #faf8f5);
+  border: 1px solid var(--cr-border, rgba(27, 26, 24, 0.08));
+}
+
+.cr-auth-min-actions {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.cr-auth-min-btn {
+  width: 100%;
+  height: 44px;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 12px;
+  font-weight: 600;
+}
+
+.cr-auth-min-err {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: #b43c2f;
+}
+
+/* Minimal Icon-Only Navigation */
+.cr-nav-minimal .cr-nav-item {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cr-nav-minimal .cr-nav-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 0.68rem;
+  line-height: 16px;
+  border-radius: 999px;
+}
+
+/* Minimal Header & Icon Pills */
+.cr-header-min {
+  align-items: center;
+  gap: 12px;
+}
+
+.cr-header-min-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cr-header-min h1 {
+  font-size: 1.35rem;
+  margin: 0;
+}
+
+.cr-drive-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  color: var(--cr-muted, #6f6a61);
+  background: var(--cr-surface, #ffffff);
+  border: 1px solid var(--cr-border, rgba(27, 26, 24, 0.1));
+}
+
+.cr-icon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cr-ink, #1b1a18);
+  background: var(--cr-surface, #ffffff);
+  border: 1px solid var(--cr-border, rgba(27, 26, 24, 0.12));
+  cursor: pointer;
+}
+
+.cr-icon-pill:hover {
+  border-color: var(--cr-accent, #1c4e4a);
+}
+
+.cr-icon-cta {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Minimal Empty-Shelf Icon Tiles */
+.cr-empty-icon-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.cr-import-tile {
+  width: 78px;
+  height: 78px;
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--cr-ink, #1b1a18);
+  background: var(--cr-surface, #ffffff);
+  border: 1px solid var(--cr-border, rgba(27, 26, 24, 0.12));
+  cursor: pointer;
+}
+
+.cr-import-tile:hover {
+  border-color: var(--cr-accent, #1c4e4a);
+  color: var(--cr-accent, #1c4e4a);
+}
+
+.cr-mode-icon.flow {
+  color: var(--cr-accent, #1c4e4a);
+}
+
+.cr-foot-min {
+  justify-content: flex-end;
+}
+
+.cr-tts-play-icon {
+  background: var(--cr-accent, #1c4e4a);
+  color: #faf8f5;
+  border-radius: 999px;
+}

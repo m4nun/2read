@@ -224,7 +224,7 @@ function parseRangeHeader(
 }
 
 async function etagForBytes(bytes: Uint8Array): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', bytes);
+  const digest = await crypto.subtle.digest('SHA-256', bytes as unknown as BufferSource);
   let hex = '';
   for (const byte of new Uint8Array(digest)) hex += byte.toString(16).padStart(2, '0');
   return `"${hex.slice(0, 32)}"`;

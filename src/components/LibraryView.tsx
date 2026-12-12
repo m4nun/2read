@@ -7,10 +7,10 @@ import {
   Trash2,
   Plus,
   X,
-  Clock,
   Sparkles,
   RefreshCw,
   FolderSync,
+  Folder,
 } from 'lucide-react';
 import type { BookItem } from '@shared/types';
 import { api } from '../lib/api';
@@ -168,33 +168,45 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
       onDragLeave={() => setDragActive(false)}
       onDrop={handleDrop}
     >
-      <header className="cr-page-header">
-        <div>
-          <h1>Your Reading Shelf</h1>
-          <p className="cr-subtitle">
-            {driveConnected
-              ? `Google Drive: My Drive/${driveFolderPath} · Cached offline on this device`
-              : `Local Dev Storage (Sign in with Google for My Drive/${driveFolderPath}) · Readest core`}
-          </p>
+      <header className="cr-page-header cr-header-min">
+        <div className="cr-header-min-left">
+          <h1>Shelf</h1>
+          <span className="cr-drive-pill" title={driveConnected ? `My Drive/${driveFolderPath}` : 'Local Dev Mode'}>
+            <Folder size={13} />
+            <span>{driveFolderPath}</span>
+          </span>
         </div>
         <div className="cr-header-actions">
           {dueCount > 0 && (
-            <button type="button" className="cr-btn cr-btn-secondary" onClick={onOpenReview}>
-              <Sparkles size={15} /> Daily Review ({dueCount})
+            <button
+              type="button"
+              className="cr-icon-pill"
+              onClick={onOpenReview}
+              title={`Daily Review (${dueCount} due)`}
+              aria-label={`Daily Review (${dueCount} due)`}
+            >
+              <Sparkles size={15} />
+              <span>{dueCount}</span>
             </button>
           )}
           <button
             type="button"
-            className="cr-btn cr-btn-secondary"
+            className="cr-icon-btn"
             disabled={syncing}
             onClick={() => void handleSyncDrive()}
-            title={`Scan My Drive/${driveFolderPath} for newly added books`}
+            title={`Sync My Drive/${driveFolderPath}`}
+            aria-label="Sync Google Drive folder"
           >
-            {syncing ? <RefreshCw size={15} /> : <FolderSync size={15} />}
-            <span>{syncing ? 'Syncing…' : 'Sync Drive'}</span>
+            {syncing ? <RefreshCw size={18} /> : <FolderSync size={18} />}
           </button>
-          <button type="button" className="cr-btn cr-btn-primary" onClick={() => setImportOpen(true)}>
-            <Plus size={16} /> Import Book / Article
+          <button
+            type="button"
+            className="cr-btn cr-btn-primary cr-icon-cta"
+            onClick={() => setImportOpen(true)}
+            title="Import Book, Text, or Web Article"
+            aria-label="Import"
+          >
+            <Plus size={18} />
           </button>
         </div>
       </header>
@@ -215,42 +227,43 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
         </div>
       ) : books.length === 0 ? (
         <div className="cr-empty-state cr-empty-hero">
-          <BookOpen size={40} strokeWidth={1.5} />
-          <h2>Import your first book or article</h2>
-          <p>
-            Drop an <code>.epub</code> or <code>.pdf</code> right here, paste dense English text,
-            or save a web article. Every word lookup automatically builds your FSRS review deck.
-          </p>
-          <div className="cr-empty-actions">
+          <BookOpen size={34} strokeWidth={1.5} />
+          <div className="cr-empty-icon-row">
             <button
               type="button"
-              className="cr-btn cr-btn-primary"
+              className="cr-import-tile"
               onClick={() => {
                 setImportTab('file');
                 setImportOpen(true);
               }}
+              title="Upload EPUB / PDF"
             >
-              <Upload size={15} /> Upload EPUB / PDF
+              <Upload size={20} />
+              <span>File</span>
             </button>
             <button
               type="button"
-              className="cr-btn cr-btn-secondary"
+              className="cr-import-tile"
               onClick={() => {
                 setImportTab('text');
                 setImportOpen(true);
               }}
+              title="Paste Text"
             >
-              <FileText size={15} /> Paste Text
+              <FileText size={20} />
+              <span>Text</span>
             </button>
             <button
               type="button"
-              className="cr-btn cr-btn-secondary"
+              className="cr-import-tile"
               onClick={() => {
                 setImportTab('url');
                 setImportOpen(true);
               }}
+              title="Save Web Article"
             >
-              <Globe size={15} /> Save Web Article
+              <Globe size={20} />
+              <span>URL</span>
             </button>
           </div>
         </div>
@@ -313,11 +326,6 @@ export const LibraryView: React.FC<LibraryViewProps> = ({
                   <div className="cr-book-meta">
                     <span>{book.format.toUpperCase()}</span>
                     <span>{formatBytes(book.fileSize)}</span>
-                    {book.lastOpenedAt && (
-                      <span className="cr-book-opened">
-                        <Clock size={11} /> {new Date(book.lastOpenedAt).toLocaleDateString()}
-                      </span>
-                    )}
                   </div>
                 </div>
               </article>

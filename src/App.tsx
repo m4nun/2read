@@ -211,46 +211,55 @@ export const App: React.FC = () => {
 
   return (
     <div className="cr-app-shell">
-      {/* Desktop/iPad Top & Side Navigation + Mobile Bottom Navigation */}
-      <nav className="cr-nav" aria-label="Main navigation">
-        <div className="cr-nav-brand" onClick={() => setTab('library')}>
-          <img src="/icon.svg" alt="" width={26} height={26} />
-          <span>ContextRead</span>
-        </div>
+      {/* Minimal icon-first navigation */}
+      <nav className="cr-nav cr-nav-minimal" aria-label="Main navigation">
+        <button
+          type="button"
+          className="cr-nav-brand cr-icon-btn"
+          onClick={() => setTab('library')}
+          title="ContextRead"
+          aria-label="ContextRead Library"
+        >
+          <img src="/icon.svg" alt="ContextRead" width={24} height={24} />
+        </button>
 
         <div className="cr-nav-links">
           <button
             type="button"
             className={`cr-nav-item ${tab === 'library' ? 'active' : ''}`}
             onClick={() => setTab('library')}
+            title="Library"
+            aria-label="Library"
           >
-            <Library size={18} />
-            <span>Library</span>
+            <Library size={19} />
           </button>
           <button
             type="button"
             className={`cr-nav-item ${tab === 'review' ? 'active' : ''}`}
             onClick={() => setTab('review')}
+            title={dueCount > 0 ? `Review (${dueCount} due)` : 'Review'}
+            aria-label="Review"
           >
-            <Brain size={18} />
-            <span>Review</span>
+            <Brain size={19} />
             {dueCount > 0 && <span className="cr-nav-badge">{dueCount}</span>}
           </button>
           <button
             type="button"
             className={`cr-nav-item ${tab === 'vocab' ? 'active' : ''}`}
             onClick={() => setTab('vocab')}
+            title="Vocabulary"
+            aria-label="Vocabulary"
           >
-            <BookOpen size={18} />
-            <span>Vocab</span>
+            <BookOpen size={19} />
           </button>
           <button
             type="button"
             className={`cr-nav-item ${tab === 'telemetry' ? 'active' : ''}`}
             onClick={() => setTab('telemetry')}
+            title="Progress"
+            aria-label="Progress"
           >
-            <BarChart3 size={18} />
-            <span>Progress</span>
+            <BarChart3 size={19} />
           </button>
         </div>
 
@@ -262,7 +271,7 @@ export const App: React.FC = () => {
             aria-label="Settings"
             title="Settings"
           >
-            <Settings size={18} />
+            <Settings size={19} />
           </button>
         </div>
       </nav>

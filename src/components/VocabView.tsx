@@ -175,18 +175,12 @@ export function VocabView({ onVocabChanged }: VocabViewProps) {
       <style>{VOCAB_STYLES}</style>
 
       <header className="cr-vocab-head">
-        <div>
-          <p className="cr-vocab-eyebrow">Your collection</p>
-          <h1 id="cr-vocab-title" className="cr-vocab-title">
-            Vocabulary Bank
-          </h1>
-          <p className="cr-vocab-sub">
-            Every word here came from something you read. Definitions stay tied to that moment.
-          </p>
-        </div>
+        <h1 id="cr-vocab-title" className="cr-vocab-title">
+          Vocab
+        </h1>
         <span className="cr-vocab-total" title="Total saved words">
           <BookMarked size={14} aria-hidden="true" />
-          {counts.all} {counts.all === 1 ? 'word' : 'words'}
+          {counts.all}
         </span>
       </header>
 

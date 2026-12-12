@@ -36,12 +36,12 @@ export const TtsBar: React.FC<TtsBarProps> = ({
         </button>
         <button
           type="button"
-          className="cr-btn cr-btn-primary cr-btn-sm cr-tts-play"
+          className="cr-icon-btn cr-tts-play-icon"
           onClick={onTogglePlay}
+          title={playing ? 'Pause' : 'Play Read-Along'}
           aria-label={playing ? 'Pause Read-Along' : 'Play Read-Along'}
         >
-          {playing ? <Pause size={15} /> : <Play size={15} />}
-          <span>{playing ? 'Pause' : 'Read Along'}</span>
+          {playing ? <Pause size={16} /> : <Play size={16} />}
         </button>
         <button type="button" className="cr-icon-btn" onClick={onNext} title="Next sentence" aria-label="Next sentence">
           <SkipForward size={16} />

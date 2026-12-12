@@ -705,29 +705,27 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
         </div>
 
         <div className="cr-reader-bar-right">
-          {/* Two-Speed Mode Toggle: Flow vs Deep Study */}
+          {/* Two-Speed Mode Toggle: Flow vs Deep Study (icon-only with tooltip) */}
           <button
             type="button"
-            className={`cr-mode-toggle ${isFlow ? 'flow' : 'deep'}`}
+            className={`cr-icon-btn cr-mode-icon ${isFlow ? 'flow' : 'deep'}`}
             onClick={handleToggleMode}
-            title="Switch between Flow Mode (fast, minimal) and Deep Study Mode (underlines & active mining) [F]"
+            title={isFlow ? 'Flow Mode (press F for Deep Study)' : 'Deep Study Mode (press F for Flow)'}
+            aria-label={isFlow ? 'Flow Mode' : 'Deep Study Mode'}
           >
-            {isFlow ? <Zap size={14} /> : <BookOpen size={14} />}
-            <span>{isFlow ? 'Flow' : 'Deep Study'}</span>
+            {isFlow ? <Zap size={17} /> : <BookOpen size={17} />}
           </button>
 
           {/* Pre-Chapter Warm-Up + Comprehension Score */}
           <button
             type="button"
-            className="cr-btn cr-btn-xs cr-btn-secondary"
+            className="cr-icon-pill"
             onClick={() => setWarmupOpen(true)}
-            title="30-Second Pre-Chapter Warm-Up Brief & Chapter Comprehension Score"
+            title="30-Second Pre-Chapter Warm-Up & Comprehension Score"
+            aria-label="Chapter Warm-Up"
           >
-            <Sparkles size={14} />
-            <span className="cr-hide-sm">Warm-Up</span>
-            {comprehension && (
-              <span className="cr-comp-badge">{comprehension.knownPercentage}%</span>
-            )}
+            <Sparkles size={15} />
+            {comprehension && <span>{comprehension.knownPercentage}%</span>}
           </button>
 
           {!isFlow && (
@@ -735,7 +733,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
               type="button"
               className="cr-icon-btn"
               onClick={handleSimplifySelectionOrChapter}
-              title="Plain English Simplifier (highlight dense text or click)"
+              title="Plain English Simplifier"
               aria-label="Plain English Simplifier"
             >
               <Wand2 size={17} />
@@ -746,8 +744,8 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
             type="button"
             className={`cr-icon-btn ${ttsOpen ? 'active' : ''}`}
             onClick={handleToggleTts}
-            title="Synchronized Read-Along (TTS)"
-            aria-label="Synchronized Read-Along"
+            title="Read-Along (TTS)"
+            aria-label="Read-Along"
           >
             <Headphones size={17} />
           </button>
@@ -756,7 +754,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
             type="button"
             className="cr-icon-btn"
             onClick={onOpenSettings}
-            title="Typography & Reader Settings"
+            title="Settings"
             aria-label="Settings"
           >
             <Settings size={17} />
@@ -859,9 +857,8 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
           aria-label="Reading progress"
           className="cr-scrub-slider"
         />
-        <div className="cr-reader-foot-meta">
-          <span>{pct}% read</span>
-          <span>Tap any word for &lt;1s lookup · Highlight sentence to simplify</span>
+        <div className="cr-reader-foot-meta cr-foot-min">
+          <span>{pct}%</span>
         </div>
       </footer>
 
